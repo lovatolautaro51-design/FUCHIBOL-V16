@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Descargar proyecto
+            - name: Descargar entorno PS3
         uses: actions/checkout@v4
 
       - name: Extraer ZIP
