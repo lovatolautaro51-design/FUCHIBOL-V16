@@ -1,0 +1,38 @@
+
+name: Preparar FUCHIBOL V16
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "*.zip"
+      - ".github/workflows/prepare.yml"
+
+jobs:
+  preparar:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar proyecto
+        uses: actions/checkout@v4
+
+      - name: Extraer ZIP
+        run: |
+          mkdir -p build/proyecto
+          ZIP=$(find . -maxdepth 2 -name "*.zip" | head -n 1)
+          if [ -z "$ZIP" ]; then
+            echo "No se encontró el ZIP"
+            exit 1
+          fi
+          unzip -q "$ZIP" -d build/proyecto
+
+      - name: Comprobar archivos
+        run: |
+          find build/proyecto -type f | head -100
+          find build/proyecto -name Makefile
+
+      - name: Guardar proyecto preparado
+        uses: actions/upload-artifact@v4
+        with:
+          name: FUCHIBOL-V16-PREPARADO
+          path: build/proyecto/
